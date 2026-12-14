@@ -1,5 +1,7 @@
--- defense in depth (validação de dados na aplicação e no banco)
+-- reseta a tabela do zero (apaga a tabela e o índice anterior se existirem)
+drop table if exists produtos;
 
+-- defense in depth (validação de dados na aplicação e no banco)
 create table produtos (
     id
         integer generated always as identity primary key,
@@ -13,11 +15,14 @@ create table produtos (
         integer
         not null
         default 1
-        check (quantidade>=0),
+        check (quantidade >= 0),
     preco_un
         numeric(10,2)
         not null
         check (preco_un > 0),
+    valor_total
+        numeric(12,2)
+        generated always as (quantidade * preco_un) stored,
     criado_em
         timestamptz
         not null
