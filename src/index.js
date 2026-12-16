@@ -9,21 +9,9 @@ async function teste() {
     }
 }
 
-teste().catch(console.error);
+teste().catch(console.error)
 
-async function teste2() {
-    try {
-        const res = await pool.query(`
-            SELECT id, nome, quantidade, preco_un 
-            FROM produtos 
-            WHERE deletado_em IS NULL 
-            LIMIT 2
-            `);
+// ID, NOME, PRECO, QTD, TOTAL           <--> UNIDADE
+// TOTAL R$, TOTAL QTD, TOTAL REGISTROS  <--> DADOS GERAIS
 
-        console.log('Produtos encontrados:', res.rows);
-    } catch (e) {
-        console.error('erro:', e.message);
-    }
-}
 
-teste2().catch(console.error);
