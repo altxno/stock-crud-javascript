@@ -6,24 +6,8 @@ const formatarMoeda = (valor) =>
         "pt-BR", {style: "currency", currency: "BRL"}
     );
 
-export async function exibirStats() {
-    const dados = await obterEstatisticas()
-    if (!dados || dados.qtdAtivos === 0) {
-        return
-    }
-    const stats = new Table()
-    stats.addColumn("Indicador")
-    stats.addColumn("Valor")
-
-    stats.addRow({Indicador: 'Registros ativos', Valor: dados[0]});
-    stats.addRow({Indicador: 'Quantidade total', Valor: dados[1]});
-    stats.addRow({Indicador: 'Valor total', Valor: formatarMoeda(dados[2])});
-    console.log(stats.render())
-}
-
 export async function exibirEstoque() {
     const produtos = await obterProdutos();
-
     if (produtos.length === 0) {
         console.log("Nenhum produto encontrado.");
         return;
@@ -45,8 +29,23 @@ export async function exibirEstoque() {
             "Valor Total": formatarMoeda(p.valor_total),
         });
     }
-
     console.log(estoque.render());
+}
+
+export async function exibirStats() {
+    const dados = await obterEstatisticas()
+    if (!dados || dados.qtdAtivos === 0) {
+        return
+    }
+
+    const stats = new Table()
+    stats.addColumn("Indicador")
+    stats.addColumn("Valor")
+
+    stats.addRow({Indicador: 'Registros ativos', Valor: dados.qtdAtivos});
+    stats.addRow({Indicador: 'Quantidade total', Valor: dados.qtdTotal});
+    stats.addRow({Indicador: 'Valor total', Valor: formatarMoeda(dados.valorTotal)});
+    console.log(stats.render())
 }
 
 await exibirEstoque();

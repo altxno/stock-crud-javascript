@@ -1,12 +1,7 @@
 import pool from "../db/pool.js";
 
-
 export async function findAll() {
-    const q = `
-        select *
-        from produtos
-        limit 2
-    `
+    const q = 'select * from produtos limit 2'
     return (await pool.query(q)).rows;
 }
 
