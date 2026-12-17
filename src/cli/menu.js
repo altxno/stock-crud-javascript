@@ -6,6 +6,22 @@ const formatarMoeda = (valor) =>
         "pt-BR", {style: "currency", currency: "BRL"}
     );
 
+export function exibirMenu(){
+    const menu = new Table()
+    menu.addColumn("Opcao")
+    menu.addColumn("Descricao")
+
+    menu.addRow({Opcao: 1, Descricao: "Exibir estoque"})
+    menu.addRow({Opcao: 2, Descricao: "Exibir estatísticas"})
+    menu.addRow({Opcao: 3, Descricao: "Inserir novo produto"})
+    menu.addRow({Opcao: 4, Descricao: "Editar produto existente"})
+    menu.addRow({Opcao: 5, Descricao: "Excluir produto(s) existente(s)"})
+    menu.addRow({Opcao: 0, Descricao: "SAIR"})
+
+    console.log(menu.render());
+}
+
+
 export async function exibirEstoque() {
     const produtos = await obterProdutos();
     if (produtos.length === 0) {
@@ -48,8 +64,6 @@ export async function exibirStats() {
     console.log(stats.render())
 }
 
-await exibirEstoque();
-await exibirStats();
 
 
 
