@@ -1,6 +1,7 @@
 import { Table } from "cmd-table";
 import { findAll } from "../repositories/produtoRepository.js";
 import { sumTotal } from "../repositories/produtoRepository.js";
+import { countAtivos } from "../repositories/produtoRepository.js";
 
 // POR ENQUANTO vvvv
 // puxando dados direto do repositories, o ideal é que eles passem
@@ -18,6 +19,18 @@ const estaVazio = (colecao, msg) => {
     return false
 }
 
+export async function exibirStats(){
+    const dados = await findAll()
+    if (estaVazio(dados)){return}
+    const stats = new Table()
+    stats.addColumn("Indicador")
+    stats.addColumn("Valor")
+
+    stats.addRow({Indicador: 'Registros ativos', Valor: await countAtivos() });
+    stats.addRow({Indicador: 'Quantidade total', Valor: await sumTotal('quantidade') });
+    stats.addRow({Indicador: 'Valor total', Valor: formatarMoeda(await sumTotal('valor_total')) });
+    console.log(stats.render())
+}
 
 export async function exibirEstoque() {
     const produtos = await findAll();
@@ -33,7 +46,7 @@ export async function exibirEstoque() {
     estoque.addColumn("Preco Unit.");
     estoque.addColumn("Valor Total");
 
-    for (const p of produtos) {
+    for (const p of produtos){
         estoque.addRow({
             ID: p.id,
             Produto: p.nome,
@@ -45,14 +58,11 @@ export async function exibirEstoque() {
 
     console.log(estoque.render());
 }
-// await exibirEstoque();
+await exibirEstoque();
+await exibirStats();
 
 
 
-console.log('valor total:', formatarMoeda(await sumTotal('valor_total')))
-
-
-console.log('quantidade total:', await sumTotal('quantidade'))
 
 
 
