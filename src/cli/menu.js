@@ -1,41 +1,31 @@
-import { Table } from "cmd-table";
-import { findAll } from "../repositories/produtoRepository.js";
-import { sumTotal } from "../repositories/produtoRepository.js";
-import { countAtivos } from "../repositories/produtoRepository.js";
-
-// POR ENQUANTO vvvv
-// puxando dados direto do repositories, o ideal é que eles passem
-// pelas regras de negocio em services(n existe ainda, só to testando)
-// defense in depth (validacao na aplicacao && banco)
+import {Table} from "cmd-table";
+import {obterProdutos, obterEstatisticas} from "../services/produtoService.js";
 
 const formatarMoeda = (valor) =>
-    Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    Number(valor).toLocaleString(
+        "pt-BR", {style: "currency", currency: "BRL"}
+    );
 
-const estaVazio = (colecao, msg) => {
-    if (!colecao.length){
-        console.log(msg)
-        return true
+export async function exibirStats() {
+    const dados = await obterEstatisticas()
+    if (!dados || dados.qtdAtivos === 0) {
+        return
     }
-    return false
-}
-
-export async function exibirStats(){
-    const dados = await findAll()
-    if (estaVazio(dados)){return}
     const stats = new Table()
     stats.addColumn("Indicador")
     stats.addColumn("Valor")
 
-    stats.addRow({Indicador: 'Registros ativos', Valor: await countAtivos() });
-    stats.addRow({Indicador: 'Quantidade total', Valor: await sumTotal('quantidade') });
-    stats.addRow({Indicador: 'Valor total', Valor: formatarMoeda(await sumTotal('valor_total')) });
+    stats.addRow({Indicador: 'Registros ativos', Valor: dados[0]});
+    stats.addRow({Indicador: 'Quantidade total', Valor: dados[1]});
+    stats.addRow({Indicador: 'Valor total', Valor: formatarMoeda(dados[2])});
     console.log(stats.render())
 }
 
 export async function exibirEstoque() {
-    const produtos = await findAll();
+    const produtos = await obterProdutos();
 
-    if (estaVazio(produtos, "Nenhum produto encontrado")) {
+    if (produtos.length === 0) {
+        console.log("Nenhum produto encontrado.");
         return;
     }
 
@@ -46,7 +36,7 @@ export async function exibirEstoque() {
     estoque.addColumn("Preco Unit.");
     estoque.addColumn("Valor Total");
 
-    for (const p of produtos){
+    for (const p of produtos) {
         estoque.addRow({
             ID: p.id,
             Produto: p.nome,
@@ -58,6 +48,7 @@ export async function exibirEstoque() {
 
     console.log(estoque.render());
 }
+
 await exibirEstoque();
 await exibirStats();
 
