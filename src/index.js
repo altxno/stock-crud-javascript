@@ -11,7 +11,6 @@ async function teste() {
 
 teste().catch(console.error)
 
-// ID, NOME, PRECO, QTD, TOTAL           <--> UNIDADE
-// TOTAL R$, TOTAL QTD, TOTAL REGISTROS  <--> DADOS GERAIS
+
 
 
