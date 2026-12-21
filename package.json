@@ -18,7 +18,6 @@
     "start": "node --env-file=.env src/index.js"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.2.2",
     "cmd-table": "^1.6.0",
     "pg": "^8.23.1",
     "readline-sync": "^1.4.10"
