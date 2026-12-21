@@ -13,9 +13,8 @@
   "license": "ISC",
   "author": "",
   "type": "module",
-  "main": "src/index.js",
   "scripts": {
-    "start": "node --env-file=.env src/index.js"
+    "start": "node src/index.js"
   },
   "dependencies": {
     "cmd-table": "^1.6.0",

@@ -12,3 +12,7 @@ export async function obterEstatisticas() {
     ]);
     return {qtdAtivos, qtdTotal, valorTotal}
 }
+
+export async function inserirProduto(){
+    const dados = await obterProdutos()
+}
