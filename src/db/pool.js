@@ -11,6 +11,7 @@ const { Pool: PoolLocal } = pg;
 
 let pool;
 
+// alterar arquivo .env se quiser mudar o banco local/nuvem
 switch (process.env.DB_DRIVER) {
     case '1':
         pool = new PoolLocal({
