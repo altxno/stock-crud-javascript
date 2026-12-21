@@ -56,3 +56,4 @@ export async function exibirStats() {
     stats.addRow({Indicador: 'Valor total', Valor: formatarMoeda(dados.valorTotal)});
     console.log(stats.render())
 }
+

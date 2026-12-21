@@ -23,6 +23,7 @@ while (rodando) {
             break;
         case '3':
             // inserir produto
+            pausar()
             break;
         case '4':
             // editar produto
