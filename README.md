@@ -1,8 +1,42 @@
 # stock-crud-javascript
 
-## Banco de dados (POSTGRES)
+## Client-side
+- CLI
+- TUI
+- Node.js
+- Requisições http
+- readline-sync
+- cmd-table
 
-### Modelagem de dados
+---
+## Server-side
+- Render
+- API com Node.js
+- Autenticação OU API Key
+- Requisições binárias (PSQL Wire Protocol)
+- Respostas http
+- Dockerização(?)
+
+---
+### Banco de dados
+- PostgreSQL
+- Neon
+- Respostas binárias (PSQL Wire Protocol)
+
+---
+#### Regras
+- A máquina do usuário está limitada somente a porta 443 (HTTPS)
+- Quantidade unitária DEVE ser >= 0
+- Nome do produto DEVE ser único
+- Rate limit para o usuário no backend
+- Validar entradas no frontend && backend (defense-in-depth)
+- O sistema deve representar os valores com precisão(IEEE 754)
+
+##### Extras
+- CACHE
+
+--- 
+## Modelagem de dados
 
 #### Tabela `produtos`
 
